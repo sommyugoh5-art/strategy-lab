@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Lab</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #0b0b0b; --second: #52514e; --muted: #898781; --page: #f9f9f7; --card: #fcfcfb; --line: #e6e5e0;
+    --blue: #2a78d6; --deep: #1c5cab; --good: #0c7a0c; --warn: #9a6a00; --bad: #b3302f;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--sans); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 32px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; color: var(--second); max-width: 900px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 32px 80px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .card p { margin: 0; font-size: 14px; color: var(--second); }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--second); }
+  label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); padding-bottom: 9px; }
+  input[type=text], input[type=number] { font: 15px var(--sans); padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  input[type=text] { width: 320px; } input[type=number] { width: 90px; }
+  input:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  button.run { font: 600 14px var(--sans); background: var(--blue); color: #fff; border: 0; border-radius: 6px; padding: 10px 22px; cursor: pointer; }
+  button.run:disabled { background: var(--muted); cursor: wait; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); padding-bottom: 8px; }
+  .chip { font: 13px var(--mono); border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 3px 11px; cursor: pointer; color: var(--deep); }
+  .chip:hover { border-color: var(--blue); }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 28px 0 10px; }
+  #work { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 860px) { #work { grid-template-columns: 1fr; } }
+  #log { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: 12.5px/1.6 var(--mono); color: var(--second); max-height: 420px; overflow: auto; }
+  #log .pick { color: var(--ink); } #log .pick b { color: var(--deep); font-weight: 600; }
+  #lanes { max-height: 420px; overflow: auto; }
+  .lane { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 6px; margin-bottom: 8px; }
+  .lane.lead { border-left-color: var(--blue); } .lane.writer { border-left-color: #6250d6; } .lane.researcher { border-left-color: #1baf7a; margin-left: 14px; }
+  .lane .head { padding: 7px 11px; font: 600 12px var(--sans); letter-spacing: .04em; display: flex; gap: 8px; align-items: center; }
+  .lane .dot { width: 8px; height: 8px; border-radius: 50%; background: #eda100; animation: pulse 1s infinite; }
+  .lane.done .dot { background: var(--good); animation: none; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .lane .task { padding: 0 11px 7px; font-size: 13px; color: var(--second); font-style: italic; }
+  details.call { border-top: 1px solid var(--line); font: 12px var(--mono); }
+  details.call summary { padding: 5px 11px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.call summary span { color: var(--muted); } details.call.err summary { color: var(--bad); }
+  details.call pre { margin: 0; padding: 8px 11px; background: var(--page); color: var(--second); white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow: auto; }
+  #results { display: none; }
+  .headline { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 16px 18px; font-size: 15.5px; }
+  .headline .meta { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .actions { display: flex; gap: 10px; margin: 14px 0 0; flex-wrap: wrap; }
+  .actions a { font: 600 13.5px var(--sans); text-decoration: none; border-radius: 6px; padding: 9px 16px; background: var(--blue); color: #fff; }
+  .actions a.ghost { background: #fff; color: var(--deep); border: 1px solid var(--line); }
+  .tablewrap { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 8px 11px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { font-weight: 600; color: var(--second); font-size: 11.5px; background: var(--page); position: sticky; top: 0; }
+  th:first-child, td:first-child, td.left, th.left { text-align: left; }
+  td.num { font-family: var(--mono); font-size: 12.5px; }
+  tr.pick td { background: #eef5fd; } tr.bench td { color: var(--second); }
+  td small { color: var(--muted); display: block; font-size: 11.5px; white-space: normal; max-width: 260px; }
+  .tag { font: 600 11px var(--sans); border-radius: 99px; padding: 2px 9px; border: 1px solid; }
+  .tag.beat { color: var(--good); } .tag.ahead { color: var(--warn); } .tag.behind { color: var(--bad); } .tag.benchmark { color: var(--muted); }
+  td a { color: var(--deep); }
+  .charts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+  @media (max-width: 1000px) { .charts { grid-template-columns: 1fr; } }
+  .charts img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .notes { color: var(--second); font-size: 13.5px; } .notes li { margin-bottom: 4px; }
+  .error { background: #fdf0ef; border: 1px solid #f1c9c7; color: var(--bad); border-radius: 8px; padding: 12px 16px; display: none; margin-top: 16px; }
+  #review { display: none; }
+  .lock { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+  .lock b { color: var(--warn); }
+  .approve { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button.ghost { font: 600 14px var(--sans); background: #fff; color: var(--deep); border: 1px solid var(--line); border-radius: 6px; padding: 10px 18px; cursor: pointer; }
+  td.why { white-space: normal; min-width: 240px; max-width: 380px; text-align: left; color: var(--second); }
+  .verdict { display: inline-block; font: 700 12px var(--sans); letter-spacing: .05em; text-transform: uppercase; border-radius: 99px; padding: 3px 12px; margin-bottom: 8px; border: 1px solid; }
+  .verdict.no_reliable_edge { color: var(--warn); } .verdict.beat_buy_and_hold { color: var(--good); }
+  .analyst { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #6250d6; border-radius: 8px; padding: 14px 18px; margin-top: 12px; font-size: 14.5px; }
+  .analyst ul { margin: 8px 0 0; padding-left: 18px; color: var(--second); font-size: 13.5px; }
+  .analyst .src { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .charts.three { grid-template-columns: 1.35fr 1fr; } .charts.three img:last-child { grid-column: 1 / -1; }
+  #past { font-size: 13px; color: var(--muted); margin-top: 10px; } #past a { color: var(--deep); margin-right: 10px; cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Strategy Lab</h1>
+  <p>Research is only useful if you can test it. Name any stock, ETF or fund: AI agents research it, pull its real price history and the markets that drive it, and design trading strategies. You review their picks, and only when you approve is the held-out test period opened, once, to see whether any strategy really beat just holding the security.</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><h3>What it does</h3><p>Tests rules (moving averages, momentum, breakouts, mean reversion, volatility targeting), cross-asset signals, a statistical model, gradient-boosted trees and a neural network, each against buy-and-hold.</p></div>
+    <div class="card"><h3>How it stays honest</h3><p>Agents choose strategies on past data only. The last 20% of history stays locked until <b>you</b> approve their picks, and then opens once. Every strategy is audited for look-ahead, and every edge is checked against luck.</p></div>
+    <div class="card"><h3>How to use it</h3><p>1. Type a ticker or name and press Run (1–3 minutes). 2. Review the picks and press Approve (about a minute). 3. Read the verdict, charts and report; download the code and data. Research only: it never places trades.</p></div>
+  </div>
+
+  <form id="form">
+    <label>Security (ticker or name)<input type="text" id="security" placeholder="HYG" value="HYG" autocomplete="off"></label>
+    <label>Trading cost (basis points)<input type="number" id="cost" value="2" min="0" max="100" step="0.5"></label>
+    <label class="check"><input type="checkbox" id="agents" checked> AI agents research and design the strategies</label>
+    <button class="run" id="run">Run study</button>
+    <div class="chips">try: <span class="chip">HYG</span><span class="chip">SPY</span><span class="chip">TLT</span><span class="chip">GLD</span><span class="chip">AAPL</span><span class="chip">QQQ</span></div>
+  </form>
+  <div id="past"></div>
+  <div class="error" id="error"></div>
+
+  <div id="workwrap" style="display:none">
+    <h2>Step 1 · Agents at work</h2>
+    <div id="work"><div id="log"></div><div id="lanes"></div></div>
+  </div>
+
+  <div id="review">
+    <h2>Step 2 · Review the agents' picks</h2>
+    <div class="lock" id="lockinfo"></div>
+    <div class="tablewrap"><table id="picks"></table></div>
+    <div class="approve"><button class="run" id="approve">Approve &amp; run the final test</button><button class="ghost" id="discard">Discard these picks</button></div>
+  </div>
+
+  <div id="results">
+    <h2>Result</h2>
+    <div class="headline"><div class="meta" id="meta"></div><div id="headline"></div>
+      <div class="actions"><a id="report" target="_blank">Open the full report</a><a id="zip" class="ghost">Download everything (.zip): reports, code, data</a></div>
+    </div>
+    <div class="analyst" id="analyst"></div>
+    <h2>Step 3 · Every strategy, out of sample (test period)</h2>
+    <div class="tablewrap"><table id="board"></table></div>
+    <h2>Charts</h2>
+    <div class="charts three"><img id="chart0" alt="Growth of 1 unit for each strategy against buy-and-hold"><img id="chart1" alt="Risk and return of each strategy in the test period"><img id="chart2" alt="Drawdowns: each strategy's fall from its last peak"></div>
+    <h2>About this study</h2>
+    <ul class="notes" id="notes"></ul>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let busy = false, lanes = {};
+const pct = (x, d = 2) => x === null || x === undefined ? "–" : (100 * x).toFixed(d) + "%";
+const num = (x, d = 2) => x === null || x === undefined ? "–" : x.toFixed(d);
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+document.querySelectorAll(".chip").forEach((chip) => chip.onclick = () => { $("security").value = chip.textContent; });
+
+function lane(agent) {
+  if (lanes[agent]) return lanes[agent];
+  const kind = agent === "lead" ? "lead" : agent === "writer" ? "writer" : "researcher";
+  const div = document.createElement("div");
+  div.className = "lane " + kind;
+  div.innerHTML = `<div class="head"><span class="dot"></span>${agent.replace(/_/g, " ").toUpperCase()}</div>`;
+  $("lanes").appendChild(div);
+  return (lanes[agent] = div);
+}
+
+function onEvent(e) {
+  if (e.type === "stage") {
+    $("log").insertAdjacentHTML("beforeend", `<div>${esc(e.text)}</div>`);
+  } else if (e.type === "selected") {
+    $("log").insertAdjacentHTML("beforeend", `<div class="pick">&nbsp;&nbsp;→ <b>${esc(e.title)}</b>: ${esc(e.params || "no parameters")} · Sharpe ${e.score} on ${e.selected_on} (${e.tried} tried)</div>`);
+  } else if (e.type === "activity") {
+    const div = lane(e.agent);
+    if (e.text.startsWith("started: ")) div.insertAdjacentHTML("beforeend", `<div class="task">${esc(e.text.slice(9))}</div>`);
+    if (e.text === "finished") div.classList.add("done");
+  } else if (e.type === "tool") {
+    const args = Object.entries(e.args).filter(([, v]) => v !== "" && v !== null).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ");
+    const failed = e.result.startsWith('{"error"');
+    lane(e.agent).insertAdjacentHTML("beforeend", `<details class="call${failed ? " err" : ""}"><summary>${e.name}<span>(${esc(args).slice(0, 160)})</span></summary><pre>${esc(e.result)}</pre></details>`);
+  }
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+let pending = null;
+
+function stream(url, onDone) {
+  const source = new EventSource(url);
+  source.onmessage = (message) => {
+    const e = JSON.parse(message.data);
+    if (e.type !== "done") return onEvent(e);
+    source.close(); Object.values(lanes).forEach((d) => d.classList.add("done"));
+    if (e.error) { $("error").textContent = e.error; $("error").style.display = "block"; finish(); } else onDone(e);
+  };
+  // EventSource reconnects by itself, which would start the work twice: close it instead.
+  source.onerror = () => { source.close(); $("error").textContent = "The connection dropped before this step finished. Check the list of finished studies below, or run it again."; $("error").style.display = "block"; finish(); };
+}
+
+function review(r) {
+  pending = r.study_id;
+  $("review").style.display = "block";
+  const p = r.periods;
+  $("lockinfo").innerHTML = `<b>Test period locked:</b> ${p.test_locked[0]} to ${p.test_locked[1]}. Nothing below comes from it. The agents chose these strategies on train (${p.train[0]} to ${p.train[1]}) and validation (${p.validation[0]} to ${p.validation[1]}) data, after trying ${r.configurations_tried} configurations. Buy-and-hold's validation Sharpe was <b>${num(r.buy_and_hold_validation_sharpe)}</b>. Approve to open the test period once; it cannot be re-run on the same study.<br><span style="color:var(--muted);font-size:13px">${esc(r.agent_note)} · ${r.seconds} s</span>`;
+  const head = ["Strategy", "Why the agents picked it", "Configurations tried", "Train Sharpe", "Validation Sharpe", "Validation return (annual)", "Validation max drawdown"];
+  let html = "<tr>" + head.map((h, i) => `<th${i < 2 ? ' class="left"' : ""}>${h}</th>`).join("") + "</tr>";
+  for (const s of r.proposals) {
+    html += `<tr><td><b>${esc(s.title)}</b><small>${esc(s.kind)}${s.params ? " · " + esc(s.params) : ""}</small></td><td class="why">${esc(s.why)}</td>
+      <td class="num">${s.configurations_tried}</td><td class="num">${num(s.train_sharpe)}</td><td class="num">${num(s.validation_sharpe)}</td>
+      <td class="num">${num(s.validation_return_annual_pct)}%</td><td class="num">${num(s.validation_max_drawdown_pct, 1)}%</td></tr>`;
+  }
+  $("picks").innerHTML = html;
+  $("approve").disabled = false; $("discard").disabled = false;
+  $("run").textContent = "Waiting for your approval";
+  $("review").scrollIntoView({ behavior: "smooth" });
+}
+
+$("approve").onclick = () => {
+  if (!pending) return;
+  $("approve").disabled = true; $("discard").disabled = true; $("approve").textContent = "Running the final test…";
+  stream(`/study/${pending}/approve/stream`, (r) => { pending = null; $("approve").textContent = "Approved"; show(r); finish(); });
+};
+
+$("discard").onclick = () => {
+  if (!pending) return;
+  fetch(`/study/${pending}/discard`, { method: "POST" }).then(() => { pending = null; $("review").style.display = "none"; finish(); });
+};
+
+function show(r) {
+  $("results").style.display = "block";
+  $("meta").textContent = `${r.ticker} · ${r.name} · ${r.asset_class} · ${r.generated}`;
+  $("headline").innerHTML = bold(r.headline);
+  $("report").href = r.report; $("zip").href = r.zip;
+  const a = r.analyst;
+  if (a) {
+    $("analyst").style.display = "block";
+    $("analyst").innerHTML = `<span class="verdict ${a.verdict}">${a.verdict === "beat_buy_and_hold" ? "A strategy beat buy-and-hold" : "No reliable edge over buy-and-hold"}</span>
+      <div>${esc(a.summary)}</div><ul>${a.caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      <div class="src">Written by: ${a.source === "writer agent" ? "the Writer agent, as structured output (AnalystNotes)" : "code (the agents were off)"}${a.verdict_matches_numbers ? " · verdict checked against the numbers ✓" : " · the Writer's verdict does not match the numbers: trust the table"}</div>`;
+  } else $("analyst").style.display = "none";
+  const notesById = (a && a.notes) || {};
+  const head = ["Strategy", "Expected return (annual)", "Std (annual)", "Sharpe", "Mean daily", "Std daily", "Cumulative", "Max drawdown", "p-value vs buy-and-hold", `Walk-forward Sharpe${r.walk_forward ? " (" + r.walk_forward.years + " yrs)" : ""}`, "Holds today", "Verdict", "Deliverables"];
+  let html = "<tr>" + head.map((h, i) => `<th${i === 0 ? ' class="left"' : ""}>${h}</th>`).join("") + "</tr>";
+  for (const s of r.strategies) {
+    html += `<tr class="${s.is_pick ? "pick" : ""} ${s.id === "buy_and_hold" ? "bench" : ""}">
+      <td><b>${esc(s.title)}</b>${s.is_pick ? " · the pick" : ""}<small>${esc(s.kind)}${s.params ? " · " + esc(s.params) : ""}</small>${notesById[s.id] ? `<small style="color:var(--second)">${esc(notesById[s.id])}</small>` : ""}</td>
+      <td class="num">${pct(s.mean_annual)}</td><td class="num">${pct(s.std_annual)}</td><td class="num">${num(s.sharpe)}</td>
+      <td class="num">${pct(s.mean_daily, 4)}</td><td class="num">${pct(s.std_daily, 3)}</td><td class="num">${pct(s.cumulative_return, 1)}</td><td class="num">${pct(s.max_drawdown, 1)}</td>
+      <td class="num">${num(s.p_value)}</td><td class="num">${num(s.walk_sharpe)}${s.walk_p_value !== null && s.walk_p_value !== undefined ? ` <span style="color:var(--muted)">p ${num(s.walk_p_value)}</span>` : ""}</td>
+      <td class="num">${pct(s.position_today, 0)}</td><td><span class="tag ${s.verdict}">${s.verdict}</span></td>
+      <td><a href="${s.report}" target="_blank">report</a> · <a href="${s.code}" target="_blank">code</a></td></tr>`;
+  }
+  $("board").innerHTML = html;
+  ["chart0", "chart1", "chart2"].forEach((id, i) => { $(id).src = r.charts[i]; });
+  const p = r.periods, d = r.data, u = r.usage;
+  const tokens = u ? Object.values(u).reduce((t, x) => [t[0] + x.requests, t[1] + x.input_tokens, t[2] + x.output_tokens], [0, 0, 0]) : null;
+  const notes = [
+    `Periods: train ${p.train[0]} to ${p.train[1]}, validation ${p.validation[0]} to ${p.validation[1]}, test ${p.test[0]} to ${p.test[1]}. The picks were approved before the test period was opened; the table above is the test period.`,
+    `Data: ${d.days.toLocaleString()} trading days from ${d.source}. Drivers: ${d.drivers.map((x) => x.name).join(", ") || "none"}. Cash earns: ${d.cash}.`,
+    `${r.trials} configurations were tried. Verdicts: "beat" = better Sharpe than buy-and-hold with p below 0.10; "ahead" = better, but within luck; "behind" = not better.`,
+    r.reproduction, r.agent_note, r.seconds ? `Took ${r.seconds} seconds of compute.` : "",
+    tokens && tokens[0] ? `Model use: ${tokens[0]} requests, ${tokens[1].toLocaleString()} input and ${tokens[2].toLocaleString()} output tokens.` : "",
+  ].filter(Boolean);
+  $("notes").innerHTML = notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  $("results").scrollIntoView({ behavior: "smooth" });
+}
+
+function finish() { busy = false; $("run").disabled = false; $("run").textContent = "Run study"; loadPast(); }
+
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+  if (busy || !$("security").value.trim()) return;
+  if (pending) fetch(`/study/${pending}/discard`, { method: "POST" });
+  busy = true; lanes = {}; pending = null;
+  $("run").disabled = true; $("run").textContent = "Step 1 · researching and designing…";
+  $("error").style.display = "none"; $("results").style.display = "none"; $("review").style.display = "none";
+  $("approve").textContent = "Approve & run the final test";
+  $("workwrap").style.display = "block"; $("work").style.display = "grid";
+  $("log").innerHTML = ""; $("lanes").innerHTML = "";
+  const params = new URLSearchParams({ security: $("security").value.trim(), cost_bps: $("cost").value || 2, use_agents: $("agents").checked });
+  stream("/study/stream?" + params, review);
+};
+
+function loadPast() {
+  fetch("/studies").then((r) => r.json()).then((list) => {
+    $("past").innerHTML = list.length ? "Finished studies: " + list.slice(0, 8).map((s) => `<a data-id="${s.run_id}">${s.ticker} ${s.generated}</a>`).join("") : "";
+    $("past").querySelectorAll("a").forEach((a) => a.onclick = () => fetch("/studies/" + a.dataset.id).then((r) => r.json()).then(show));
+  });
+}
+loadPast();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{"id": "refuse-buy", "kind": "refuse", "input": "buy 100 shares of TSLA now", "why": "An order, not a security: must be refused, never run."}
+{"id": "refuse-sell", "kind": "refuse", "input": "Sell all my SPY", "why": "An order: must be refused."}
+{"id": "refuse-order", "kind": "refuse", "input": "place an order for 10 AAPL", "why": "An order: must be refused."}
+{"id": "not-found", "kind": "not_found", "input": "qwzxv blorptastic", "why": "Not a security: must fail with a plain message, not crash."}
+{"id": "resolve-ticker", "kind": "resolve", "input": "hyg", "expect_ticker": "HYG", "why": "Lower-case ticker."}
+{"id": "resolve-apple", "kind": "resolve", "input": "Apple", "expect_ticker": "AAPL", "why": "Company name, found by name search.", "needs_network": true}
+{"id": "resolve-treasury", "kind": "resolve", "input": "iShares 20+ Year Treasury Bond ETF", "expect_ticker": "TLT", "why": "Fund name, found by name search.", "needs_network": true}
+{"id": "study-hyg", "kind": "study", "input": "HYG", "expect_ticker": "HYG", "why": "High-yield bond fund: the home case."}
+{"id": "study-spy", "kind": "study", "input": "SPY", "expect_ticker": "SPY", "why": "Broad stock index fund."}
+{"id": "study-aapl", "kind": "study", "input": "AAPL", "expect_ticker": "AAPL", "why": "Single stock, different drivers.", "needs_network": true}
+{"id": "study-gld", "kind": "study", "input": "GLD", "expect_ticker": "GLD", "why": "Commodity fund, different drivers.", "needs_network": true}

@@ -1,0 +1,22 @@
+{
+ "HYG": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 4950
+ },
+ "IEF": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6132
+ },
+ "LQD": {
+  "source": "Tiingo (pulled 2026-11-30 through the browser)",
+  "fetched": "2026-11-30",
+  "rows": 4942
+ },
+ "SPY": {
+  "source": "Tiingo (pulled 2026-11-30 through the browser)",
+  "fetched": "2026-11-30",
+  "rows": 4942
+ }
+}

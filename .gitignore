@@ -6,3 +6,5 @@ __pycache__/
 runs/
 .pytest_cache/
 signals_log.csv
+GUIDE.md
+DEMO.md

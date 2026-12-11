@@ -6,5 +6,69 @@
   "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/HYG",
   "exchange": "NYSE",
   "listed_from": "2007-04-11"
+ },
+ "NVDA": {
+  "ticker": "NVDA",
+  "name": "NVIDIA Corp",
+  "description": "NVIDIA is the world leader in accelerated computing.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/NVDA",
+  "exchange": "NASDAQ",
+  "listed_from": "1999-01-22"
+ },
+ "MU": {
+  "ticker": "MU",
+  "name": "Micron Technology Inc",
+  "description": "We are an industry leader in innovative memory and storage solutions transforming how the world uses information to enrich life for all. With a relentless focus on our customers, technology leadership, and manufacturing and operational excellence, Micron delivers a rich portfolio of high-performance DRAM, NAND and NOR memory and storage products through our Micron\u00ae and Crucial\u00ae brands. Every day, the innovations that our people create fuel the data economy, enabling advances in artificial intelligence (AI) and compute-intensive applications that unleash opportunities \u2014 from the data center to the intelligent edge and across the client and mobile user experience.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/MU",
+  "exchange": "NASDAQ",
+  "listed_from": "1989-05-16"
+ },
+ "META": {
+  "ticker": "META",
+  "name": "Meta Platforms Inc - Class A",
+  "description": "Facebook, Inc. (Facebook) is engaged in building products to create utility for users, developers, and advertisers. People use Facebook to stay connected with their friends and family, to discover what is going on in the world around them, and to share and express what matters to them to the people they care about. Developers can use the Facebook Platform to build applications and Websites that integrate with Facebook to reach its global network of users and to build personalized and social products. Advertisers can engage with more than 900 million monthly active users (MAUs) on Facebook or subsets of its users based on information they have chosen to share with the Company, such as their age, location, gender, or interests. In September 2013, Mail.Ru Group Limited sold its remaining shares in Facebook Inc. Effective September 25, 2013, Facebook Inc acquired Mobile Technologies, a developer of online applications. In October 2013, Facebook Inc acquired Onavo Inc.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/META",
+  "exchange": "NASDAQ",
+  "listed_from": "2012-05-18"
+ },
+ "DEPW": {
+  "ticker": "DEPW",
+  "name": "Google DeepMind AI Lab Ecosystem ETF",
+  "description": "Google DeepMind AI Lab Ecosystem ETF",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/DEPW",
+  "exchange": "NYSE ARCA",
+  "listed_from": "2026-08-13"
+ },
+ "MSFT": {
+  "ticker": "MSFT",
+  "name": "Microsoft Corporation",
+  "description": "Microsoft (Nasdaq \"MSFT\" @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. SOURCE Microsoft Corp.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/MSFT",
+  "exchange": "NASDAQ",
+  "listed_from": "1986-03-13"
+ },
+ "LUV": {
+  "ticker": "LUV",
+  "name": "Southwest Airlines Company",
+  "description": "Southwest Airlines Co. operates Southwest Airlines, a major passenger airline that provides scheduled air transportation in the United States and near-international markets. We commenced service on June 18, 1971, with three Boeing 737 aircraft serving three Texas cities: Dallas, Houston, and San Antonio. As of September 30, 2026, we had a total of 803 Boeing 737 aircraft in our fleet and served 120 destinations in the United States and near-international countries.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/LUV",
+  "exchange": "NYSE",
+  "listed_from": "1980-01-02"
+ },
+ "BAC": {
+  "ticker": "BAC",
+  "name": "Bank Of America Corp",
+  "description": "Ipsos conducted the 2026 Bank of America Business Owner Report survey online between August 7 and August 20, 2026, using a pre-recruited online sample of business owners. Ipsos contacted a national sample of 849 small business owners in the United States with annual revenue between $100,000 and $4,999,999 and employing between two and 99 employees. Ipsos also interviewed a national sample of 250 medium-sized business owners in the United States with annual revenue between $5,000,000 and $49,999,999 and employing between two and 499 employees. The final results for the national small, medium-sized, and combined (small and medium-sized) business owner samples were weighted to their respective national benchmark standards for size, revenue and region. Bank of America Institute Bank of America Institute is dedicated to uncovering powerful insights that move business and society forward. Established in 2022, the Institute is a think tank that draws on data and analyses from across the bank and the world to provide timely and original perspectives on the economy, sustainability, and global transformation. The Institute leverages the depth and breadth of the bank's proprietary data, from nearly 70 million consumer and small business clients, $4.52T in total payments in 2025 and $1.2T in consumer and wealth management deposits. From this robust data set, the Institute provides a unique perspective on the health of the economy. It also elevates thought leadership from throughout the bank that addresses long-term trends and shares these findings with the general public. Bank of America Bank of America is one of the world's leading financial institutions, serving individual consumers, small and middle-market businesses and large corporations with a full range of banking, investing, asset management and other financial and risk management products and services. The company provides unmatched convenience in the United States, serving more than 69 million clients with approximately 3,500 retail financial centers, approximately 15,000 ATMs (automated teller machines) and award-winning digital banking with approximately 60 million verified digital users. Bank of America is a global leader in wealth management, corporate and investment banking and trading across a broad range of asset classes, serving corporations, governments, institutions and individuals around the world. As the #1 small business lender in the United States (FDIC), Bank of America offers industry-leading support to approximately 4 million small business households through a suite of innovative, easy-to-use online products and services. The company serves clients through operations across the United States, its territories and more than 35 countries and/or jurisdictions. Bank of America Corporation stock is listed on the New York Stock Exchange. For more Bank of America news, including dividend announcements and other important information, visit the Bank of America newsroom and register for news email alerts. Reporters may contact Susan Atran, Bank of America Phone: 1.646.599.3300 [email\u00a0protected] SOURCE Bank of America Corporation",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/BAC",
+  "exchange": "NYSE",
+  "listed_from": "1986-05-29"
+ },
+ "SNAP": {
+  "ticker": "SNAP",
+  "name": "Snap Inc - Class A",
+  "description": "Snap Inc. is a camera company. We believe that reinventing the camera represents our greatest opportunity to improve the way people live and communicate. We contribute to human progress by empowering people to express themselves, live in the moment, learn about the world, and have fun together.",
+  "source": "Tiingo metadata, https://api.tiingo.com/tiingo/daily/SNAP",
+  "exchange": "NYSE",
+  "listed_from": "2017-03-02"
  }
 }

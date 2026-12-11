@@ -57,24 +57,30 @@ def _get(url: str, params: dict | None = None, timeout: int = 40) -> httpx.Respo
 # ----------------------------------------------------------------------------------------------
 
 
-def resolve(query: str) -> dict:
+def resolve(query: str, search: bool = False) -> dict:
     """Turn what the user typed into a ticker. 'HYG', 'hyg' and 'HYG: iShares High-Yield Corporate
     Bond' all resolve to HYG; a name such as 'iShares high yield' is searched on Tiingo."""
     text = query.strip()
     head = re.split(r"[:\s,(]", text, maxsplit=1)[0]
     looks_like_ticker = re.fullmatch(r"[A-Za-z][A-Za-z0-9.\-]{0,6}", head) is not None
-    if looks_like_ticker and (head.isupper() or (len(text.split()) == 1 and len(head) <= 5)):
+    if not search and looks_like_ticker and (head.isupper() or (len(text.split()) == 1 and len(head) <= 5)):
         return {"ticker": head.upper().replace(".", "-"), "matched_by": "ticker"}
     if os.environ.get("TIINGO_API_KEY") and not offline():
         try:
             hits = _get(f"{TIINGO}/tiingo/utilities/search", {"query": text, "token": os.environ["TIINGO_API_KEY"]}).json()
             active = [h for h in hits if h.get("isActive", True) and h.get("ticker")]
+            # Prefer plain US-listed stocks and funds ('BAC') over preferred shares, foreign listings
+            # and odd share classes ('BOAPL'); keep Tiingo's order otherwise.
+            def rank(h):
+                return (h.get("countryCode", "us").lower() not in ("us", ""), h.get("assetType", "Stock") not in ("Stock", "ETF", "Mutual Fund"), not re.fullmatch(r"[A-Za-z]{1,5}", h["ticker"]))
+            active.sort(key=rank)
             if active:
                 best = active[0]
-                return {"ticker": best["ticker"].upper(), "matched_by": "name search", "name": best.get("name", ""), "other_matches": [h["ticker"].upper() for h in active[1:5]]}
+                return {"ticker": best["ticker"].upper(), "matched_by": "name search", "name": best.get("name", ""),
+                        "candidates": [(h["ticker"].upper(), h.get("name", "")) for h in active[:6]]}
         except ConnectionError:
             pass
-    if looks_like_ticker and len(text.split()) == 1:
+    if not search and looks_like_ticker and len(text.split()) == 1:
         return {"ticker": head.upper(), "matched_by": "ticker (name search unavailable)"}
     raise ValueError(f"Could not find a ticker for '{query}'. Type the ticker symbol itself, for example HYG or SPY.")
 

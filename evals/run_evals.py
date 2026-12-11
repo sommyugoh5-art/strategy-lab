@@ -54,7 +54,7 @@ async def run_case(case: dict, use_agents: bool) -> dict:
         checks["plain_error"] = "error" in out and "Traceback" not in out["error"]
     elif case["kind"] == "resolve":
         try:
-            checks["right_ticker"] = pipeline.market_data.resolve(case["input"])["ticker"] == case["expect_ticker"]
+            checks["right_ticker"] = pipeline.find_security(case["input"])[0] == case["expect_ticker"]
         except ValueError:
             checks["right_ticker"] = False
     else:  # a full study: design, approve, check

@@ -74,11 +74,47 @@ class Study:
 # ----------------------------------------------------------------------------------------------
 
 
+MIN_DAYS = 750  # backtest.split_periods needs about 3 years
+
+
+def find_security(query: str, start: str = "2000-01-01", emit=lambda event: None) -> tuple[str, pd.DataFrame, str]:
+    """What the user typed -> (ticker, prices, source).
+
+    Tried as a ticker first. A word that only looks like a ticker ('NVIDIA', 'Apple') has no prices,
+    so it is then searched by name. A name search can rank odd listings first ('BOAPL' for Bank of
+    America, a recent listing for 'google'), so the top matches are tried in turn and the first
+    with enough history wins."""
+    found = market_data.resolve(query)
+    if found["matched_by"].startswith("ticker"):
+        emit({"type": "stage", "text": f"Loading {found['ticker']}: description and price history"})
+        try:
+            data, source = market_data.fetch_prices(found["ticker"], start)
+            return found["ticker"], data, source  # a real ticker, even with short history: say so later, don't swap it
+        except ValueError:
+            pass
+        try:
+            found = market_data.resolve(query, search=True)
+        except ValueError:
+            raise ValueError(f"No security found for '{query}'. Type its ticker symbol, for example NVDA or SPY.") from None
+
+    tried = []
+    for ticker, name in found.get("candidates", [(found["ticker"], found.get("name", ""))])[:5]:
+        try:
+            data, source = market_data.fetch_prices(ticker, start)
+        except ValueError:
+            tried.append(f"{ticker} (no prices)")
+            continue
+        if len(data) < MIN_DAYS:
+            tried.append(f"{ticker} (only {len(data)} days)")
+            continue
+        emit({"type": "stage", "text": f"'{query}' matched {ticker} ({name}) by name search" + (f"; skipped {', '.join(tried)}" if tried else "")})
+        return ticker, data, source
+    raise ValueError(f"No security with enough history found for '{query}' (tried {', '.join(tried)}). Type its ticker symbol, for example BAC or GOOGL.")
+
+
 def prepare(query: str, cost_bps: float = 2.0, start: str = "2000-01-01", drivers: list[str] | None = None, emit=lambda event: None) -> Study:
-    ticker = market_data.resolve(query)["ticker"]
-    emit({"type": "stage", "text": f"Loading {ticker}: description and price history"})
+    ticker, data, source = find_security(query, start, emit)
     profile = market_data.security_profile(ticker)
-    data, source = market_data.fetch_prices(ticker, start)
     study = Study(ticker, profile, data, source, {"cost_bps": cost_bps, "periods": backtest.split_periods(data.index)}, emit)
     study.cash, study.cash_source = market_data.cash_rate(data.index)
     for name in market_data.default_drivers(profile["asset_class"], ticker) if drivers is None else drivers:

@@ -15,8 +15,78 @@
   "rows": 4942
  },
  "SPY": {
-  "source": "Tiingo (pulled 2026-11-30 through the browser)",
-  "fetched": "2026-11-30",
-  "rows": 4942
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "NVDA": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "QQQ": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "MU": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "XLK": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "SOXX": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6391
+ },
+ "SMH": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6670
+ },
+ "META": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 3662
+ },
+ "DEPW": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 84
+ },
+ "MSFT": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "LUV": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "IYT": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 5772
+ },
+ "BAC": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "SNAP": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 2459
+ },
+ "PINS": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 1923
  }
 }

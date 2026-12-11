@@ -2,8 +2,7 @@
 
 **Research is only useful if you can test it.** Name any stock, ETF or fund. AI agents research it, pull its real price history and the markets that drive it, and design trading strategies. You review their picks, and only when you approve is the held-out test period opened, once, to show whether any strategy really beat just holding the security. Every strategy comes with charts, a report, and stand-alone code and data that reproduce its numbers.
 
-**Deployed agent:** https://REPLACE-WITH-YOUR-CLOUD-RUN-URL.run.app
-Access is restricted to Columbia accounts (Cloud Run behind Identity-Aware Proxy, because the organization blocks public access). Sign in with your @columbia.edu Google account when asked.
+**Deployed agent:** https://strategy-lab-400222482573.europe-west1.run.app
 
 It builds on my Project 2 (a deep-research agent on the HYG bond fund). Project 2 stopped at a written answer; Strategy Lab turns research into strategies, tests them on real data, and puts the user in charge of the final test. The four concepts below are all new relative to Project 2. Research only: it never places trades.
 

@@ -10,9 +10,9 @@
   "rows": 6132
  },
  "LQD": {
-  "source": "Tiingo (pulled 2026-11-30 through the browser)",
-  "fetched": "2026-11-30",
-  "rows": 4942
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6132
  },
  "SPY": {
   "source": "Yahoo Finance",
@@ -88,5 +88,30 @@
   "source": "Yahoo Finance",
   "fetched": "2026-12-10",
   "rows": 1923
+ },
+ "AAPL": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6776
+ },
+ "TLT": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 6132
+ },
+ "GOOGL": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 5614
+ },
+ "GLD": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 5549
+ },
+ "USO": {
+  "source": "Yahoo Finance",
+  "fetched": "2026-12-10",
+  "rows": 5200
  }
 }

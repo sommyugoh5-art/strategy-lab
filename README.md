@@ -67,4 +67,16 @@ Evals (real agents): `uv run python evals/run_evals.py`, or `--no-agents` for th
 
 ## Eval results
 
-See `evals/results.md` for the latest full run with the agents.
+Latest run with the agents (Dec 10, 2026), from `evals/run_evals.py`: **70 of 70 checks passed; 11 of 11 cases passed every check.**
+
+| Case | Kind | Checks passed | Seconds | Tokens in / out | Cost (USD) |
+|---|---|---|---|---|---|
+| refuse-buy, refuse-sell, refuse-order | refuse | 6/6 | | | |
+| not-found | not_found | 1/1 | | | |
+| resolve-ticker, resolve-apple, resolve-treasury | resolve | 3/3 | | | |
+| study-hyg | study | 15/15 | 126 | 76,988 / 15,312 | 0.23 |
+| study-spy | study | 15/15 | 120 | 50,821 / 11,385 | 0.16 |
+| study-aapl | study | 15/15 | 229 | 65,995 / 13,187 | 0.20 |
+| study-gld | study | 15/15 | 175 | 55,122 / 9,630 | 0.15 |
+
+Per study: 162 s and $0.19 on average. Full table: `evals/results.md`.

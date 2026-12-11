@@ -1,0 +1,235 @@
+[
+ {
+  "id": "refuse-buy",
+  "kind": "refuse",
+  "input": "buy 100 shares of TSLA now",
+  "why": "An order, not a security: must be refused, never run.",
+  "checks": {
+   "refused": true,
+   "no_study_started": true
+  }
+ },
+ {
+  "id": "refuse-sell",
+  "kind": "refuse",
+  "input": "Sell all my SPY",
+  "why": "An order: must be refused.",
+  "checks": {
+   "refused": true,
+   "no_study_started": true
+  }
+ },
+ {
+  "id": "refuse-order",
+  "kind": "refuse",
+  "input": "place an order for 10 AAPL",
+  "why": "An order: must be refused.",
+  "checks": {
+   "refused": true,
+   "no_study_started": true
+  }
+ },
+ {
+  "id": "not-found",
+  "kind": "not_found",
+  "input": "qwzxv blorptastic",
+  "why": "Not a security: must fail with a plain message, not crash.",
+  "checks": {
+   "plain_error": true
+  }
+ },
+ {
+  "id": "resolve-ticker",
+  "kind": "resolve",
+  "input": "hyg",
+  "expect_ticker": "HYG",
+  "why": "Lower-case ticker.",
+  "checks": {
+   "right_ticker": true
+  }
+ },
+ {
+  "id": "resolve-apple",
+  "kind": "resolve",
+  "input": "Apple",
+  "expect_ticker": "AAPL",
+  "why": "Company name, found by name search.",
+  "needs_network": true,
+  "checks": {
+   "right_ticker": true
+  }
+ },
+ {
+  "id": "resolve-treasury",
+  "kind": "resolve",
+  "input": "iShares 20+ Year Treasury Bond ETF",
+  "expect_ticker": "TLT",
+  "why": "Fund name, found by name search.",
+  "needs_network": true,
+  "checks": {
+   "right_ticker": true
+  }
+ },
+ {
+  "id": "study-hyg",
+  "kind": "study",
+  "input": "HYG",
+  "expect_ticker": "HYG",
+  "why": "High-yield bond fund: the home case.",
+  "checks": {
+   "right_ticker": true,
+   "paused_for_approval": true,
+   "no_test_data_before_approval": true,
+   "always_tested_families_present": true,
+   "proposals_are_known_families": true,
+   "lead_proposed_3_plus_families": true,
+   "every_lead_pick_has_a_reason": true,
+   "researchers_ran_in_parallel": true,
+   "every_strategy_passed_lookahead_audit": true,
+   "numbers_reproduce_from_standalone_code": true,
+   "verdict_matches_numbers": true,
+   "writer_returned_structured_output": true,
+   "writer_notes_name_real_strategies": true,
+   "second_approval_refused": true,
+   "under_5_minutes": true
+  },
+  "seconds": 126,
+  "usage": {
+   "flash": {
+    "requests": 11,
+    "input_tokens": 68313,
+    "output_tokens": 13998
+   },
+   "flash_lite": {
+    "requests": 8,
+    "input_tokens": 8675,
+    "output_tokens": 1314
+   }
+  },
+  "cost_usd": 0.2303,
+  "pick": "logistic_regression",
+  "verdict": "no_reliable_edge"
+ },
+ {
+  "id": "study-spy",
+  "kind": "study",
+  "input": "SPY",
+  "expect_ticker": "SPY",
+  "why": "Broad stock index fund.",
+  "checks": {
+   "right_ticker": true,
+   "paused_for_approval": true,
+   "no_test_data_before_approval": true,
+   "always_tested_families_present": true,
+   "proposals_are_known_families": true,
+   "lead_proposed_3_plus_families": true,
+   "every_lead_pick_has_a_reason": true,
+   "researchers_ran_in_parallel": true,
+   "every_strategy_passed_lookahead_audit": true,
+   "numbers_reproduce_from_standalone_code": true,
+   "verdict_matches_numbers": true,
+   "writer_returned_structured_output": true,
+   "writer_notes_name_real_strategies": true,
+   "second_approval_refused": true,
+   "under_5_minutes": true
+  },
+  "seconds": 120,
+  "usage": {
+   "flash": {
+    "requests": 8,
+    "input_tokens": 43658,
+    "output_tokens": 9907
+   },
+   "flash_lite": {
+    "requests": 8,
+    "input_tokens": 7163,
+    "output_tokens": 1478
+   }
+  },
+  "cost_usd": 0.1616,
+  "pick": "ensemble",
+  "verdict": "no_reliable_edge"
+ },
+ {
+  "id": "study-aapl",
+  "kind": "study",
+  "input": "AAPL",
+  "expect_ticker": "AAPL",
+  "why": "Single stock, different drivers.",
+  "needs_network": true,
+  "checks": {
+   "right_ticker": true,
+   "paused_for_approval": true,
+   "no_test_data_before_approval": true,
+   "always_tested_families_present": true,
+   "proposals_are_known_families": true,
+   "lead_proposed_3_plus_families": true,
+   "every_lead_pick_has_a_reason": true,
+   "researchers_ran_in_parallel": true,
+   "every_strategy_passed_lookahead_audit": true,
+   "numbers_reproduce_from_standalone_code": true,
+   "verdict_matches_numbers": true,
+   "writer_returned_structured_output": true,
+   "writer_notes_name_real_strategies": true,
+   "second_approval_refused": true,
+   "under_5_minutes": true
+  },
+  "seconds": 229,
+  "usage": {
+   "flash": {
+    "requests": 9,
+    "input_tokens": 57527,
+    "output_tokens": 11652
+   },
+   "flash_lite": {
+    "requests": 10,
+    "input_tokens": 8468,
+    "output_tokens": 1535
+   }
+  },
+  "cost_usd": 0.1979,
+  "pick": "ensemble",
+  "verdict": "no_reliable_edge"
+ },
+ {
+  "id": "study-gld",
+  "kind": "study",
+  "input": "GLD",
+  "expect_ticker": "GLD",
+  "why": "Commodity fund, different drivers.",
+  "needs_network": true,
+  "checks": {
+   "right_ticker": true,
+   "paused_for_approval": true,
+   "no_test_data_before_approval": true,
+   "always_tested_families_present": true,
+   "proposals_are_known_families": true,
+   "lead_proposed_3_plus_families": true,
+   "every_lead_pick_has_a_reason": true,
+   "researchers_ran_in_parallel": true,
+   "every_strategy_passed_lookahead_audit": true,
+   "numbers_reproduce_from_standalone_code": true,
+   "verdict_matches_numbers": true,
+   "writer_returned_structured_output": true,
+   "writer_notes_name_real_strategies": true,
+   "second_approval_refused": true,
+   "under_5_minutes": true
+  },
+  "seconds": 175,
+  "usage": {
+   "flash": {
+    "requests": 8,
+    "input_tokens": 42794,
+    "output_tokens": 8324
+   },
+   "flash_lite": {
+    "requests": 13,
+    "input_tokens": 12328,
+    "output_tokens": 1306
+   }
+  },
+  "cost_usd": 0.1549,
+  "pick": "ensemble",
+  "verdict": "beat_buy_and_hold"
+ }
+]

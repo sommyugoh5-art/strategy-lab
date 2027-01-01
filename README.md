@@ -6,7 +6,7 @@
 
 It builds on my Project 2 (a deep-research agent on the HYG bond fund). Project 2 stopped at a written answer; Strategy Lab turns research into strategies, tests them on real data, and puts the user in charge of the final test. The four concepts below are all new relative to Project 2. Research only: it never places trades.
 
-## Three tasks for the grader
+## Three tasks for the user
 
 ### 1. A full study on a junk-bond fund, with your approval (about 3-4 minutes)
 
